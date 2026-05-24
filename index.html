@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>English Level Test</title>
+
+  <!-- Qidiruv tizimlari (SEO) uchun meta teglar -->
+  <meta name="description" content="Ingliz tili darajangizni aniqlang. CEFR (A1-C2) tizimi bo'yicha test topshiring va bilimingizni tekshiring." />
+  <meta name="keywords" content="English test, CEFR test, ingliz tili test, A1, A2, B1, B2, C1, C2, darajani aniqlash" />
+  <meta name="author" content="Toirov Asadbek" />
+
+  <!-- Ijtimoiy tarmoqlar uchun meta teglar (Open Graph) -->
+  <meta property="og:title" content="English Level Test - Darajangizni Tekshiring" />
+  <meta property="og:description" content="A1 dan C2 gacha bo'lgan testlar yordamida ingliz tili darajangizni bepul aniqlang." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://english-testlar.vercel.app" /> <!-- Saytingizning asosiy havolasi -->
+
+  <!-- Brauzer yuqori qismi paneli rangi (Mobil qurilmalar uchun) -->
+  <meta name="theme-color" content="#1e3c72" />
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#1e3c72,#2a5298);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      color:white;
+    }
+
+    .container{
+      width:100%;
+      max-width:800px;
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+      border-radius:20px;
+      padding:30px;
+      box-shadow:0 0 20px rgba(0,0,0,0.3);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+      font-size:35px;
+    }
+
+    .level-buttons{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(100px,1fr));
+      gap:10px;
+      margin-bottom:25px;
+    }
+
+    .level-buttons button{
+      padding:12px;
+      border:none;
+      border-radius:12px;
+      background:white;
+      color:#1e3c72;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .level-buttons button:hover{
+      background:#ffd700;
+      transform:scale(1.05);
+    }
+
+    .question-box{
+      margin-top:20px;
+    }
+
+    .question{
+      background:rgba(255,255,255,0.15);
+      padding:15px;
+      border-radius:12px;
+      margin-bottom:15px;
+    }
+
+    .question h3{
+      margin-bottom:10px;
+      font-size:20px;
+    }
+
+    .options label{
+      display:block;
+      margin:8px 0;
+      cursor:pointer;
+      background:rgba(255,255,255,0.1);
+      padding:10px;
+      border-radius:8px;
+      transition:0.3s;
+    }
+
+    .options label:hover{
+      background:rgba(255,255,255,0.25);
+    }
+
+    .submit-btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      background:#ffd700;
+      color:black;
+      font-size:20px;
+      font-weight:bold;
+      cursor:pointer;
+      margin-top:20px;
+      transition:0.3s;
+    }
+
+    .submit-btn:hover{
+      transform:scale(1.02);
+    }
+
+    .result{
+      margin-top:25px;
+      text-align:center;
+      font-size:24px;
+      font-weight:bold;
+    }
+
+    .correct{
+      color:#7CFC00;
+    }
+
+    .wrong{
+      color:#ff6b6b;
+    }
+
+    .hidden{
+      display:none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>English Level Test</h1>
+
+  <div class="level-buttons">
+    <button onclick="startQuiz('A1')">A1</button>
+    <button onclick="startQuiz('A2')">A2</button>
+    <button onclick="startQuiz('B1')">B1</button>
+    <button onclick="startQuiz('B2')">B2</button>
+    <button onclick="startQuiz('C1')">C1</button>
+    <button onclick="startQuiz('C2')">C2</button>
+  </div>
+
+  <div id="quiz" class="question-box hidden"></div>
+
+  <button id="submitBtn" class="submit-btn hidden" onclick="checkAnswers()">
+    Finish Test
+  </button>
+
+  <div id="result" class="result"></div>
+
+</div>
+
+<script>
+const allQuestions = {
+
+A1: [
+{
+q:"I ___ a student.",
+options:["am","is","are","be"],
+answer:"am"
+},
+{
+q:"She ___ to school every day.",
+options:["go","goes","going","gone"],
+answer:"goes"
+},
+{
+q:"They ___ football now.",
+options:["play","plays","are playing","played"],
+answer:"are playing"
+},
+{
+q:"___ you like pizza?",
+options:["Do","Does","Did","Are"],
+answer:"Do"
+},
+{
+q:"We ___ happy yesterday.",
+options:["was","were","are","is"],
+answer:"were"
+}
+],
+
+A2: [
+{
+q:"I have lived here ___ 2020.",
+options:["for","since","from","at"],
+answer:"since"
+},
+{
+q:"My brother is ___ than me.",
+options:["tall","taller","more tall","tallest"],
+answer:"taller"
+},
+{
+q:"She ___ TV when I called.",
+options:["watched","was watching","watch","is watching"],
+answer:"was watching"
+},
+{
+q:"There isn’t ___ milk left.",
+options:["many","some","any","much"],
+answer:"any"
+},
+{
+q:"If it rains, we ___ home.",
+options:["stay","stayed","will stay","staying"],
+answer:"will stay"
+}
+],
+
+B1: [
+{
+q:"I wish I ___ more money.",
+options:["have","had","will have","having"],
+answer:"had"
+},
+{
+q:"He asked me where I ___.",
+options:["live","lived","living","will live"],
+answer:"lived"
+},
+{
+q:"The book ___ by millions.",
+options:["read","is read","reads","reading"],
+answer:"is read"
+},
+{
+q:"If I had studied, I ___ passed.",
+options:["will","would have","would","had"],
+answer:"would have"
+},
+{
+q:"She’s interested ___ learning languages.",
+options:["on","at","in","for"],
+answer:"in"
+}
+],
+
+B2: [
+{
+q:"Hardly ___ arrived when it started raining.",
+options:["I had","had I","I have","have I"],
+answer:"had I"
+},
+{
+q:"No sooner had he left ___ she arrived.",
+options:["than","when","that","then"],
+answer:"than"
+},
+{
+q:"She denied ___ the money.",
+options:["steal","stole","stealing","to steal"],
+answer:"stealing"
+},
+{
+q:"The project must ___ by tomorrow.",
+options:["finish","be finished","finished","finishing"],
+answer:"be finished"
+},
+{
+q:"I’m used to ___ early.",
+options:["wake up","waking up","woke up","be waking"],
+answer:"waking up"
+}
+],
+
+C1: [
+{
+q:"Not only ___ late, but he also forgot the documents.",
+options:["he arrived","did he arrive","arrived he","he did arrive"],
+answer:"did he arrive"
+},
+{
+q:"Scarcely had we sat down ___ the phone rang.",
+options:["than","when","that","then"],
+answer:"when"
+},
+{
+q:"She acts as though she ___ everything.",
+options:["know","knows","knew","known"],
+answer:"knew"
+},
+{
+q:"Had I known, I ___ differently.",
+options:["acted","would act","would have acted","act"],
+answer:"would have acted"
+},
+{
+q:"The proposal was rejected, ___ surprised everyone.",
+options:["which","that","what","who"],
+answer:"which"
+}
+],
+
+C2: [
+{
+q:"Were he to resign, the company ___ difficulties.",
+options:["face","would face","faced","faces"],
+answer:"would face"
+},
+{
+q:"Seldom ___ such remarkable talent.",
+options:["I saw","have I seen","I have seen","saw I"],
+answer:"have I seen"
+},
+{
+q:"He speaks as if he ___ the owner.",
+options:["is","were","was","be"],
+answer:"were"
+},
+{
+q:"Little ___ about the true reason.",
+options:["they knew","did they know","they know","know they"],
+answer:"did they know"
+},
+{
+q:"Had it not been for your help, we ___.",
+options:["fail","would fail","would have failed","failed"],
+answer:"would have failed"
+}
+]
+
+};
+
+let currentQuestions = [];
+
+function shuffle(array){
+  return array.sort(() => Math.random() - 0.5);
+}
+
+function startQuiz(level){
+
+  document.getElementById("result").innerHTML = "";
+
+  let questions = [...allQuestions[level]];
+
+  currentQuestions = shuffle(questions).slice(0,5);
+
+  const quiz = document.getElementById("quiz");
+  quiz.innerHTML = "";
+  quiz.classList.remove("hidden");
+
+  currentQuestions.forEach((item,index)=>{
+
+    let shuffledOptions = shuffle([...item.options]);
+
+    quiz.innerHTML += `
+      <div class="question">
+        <h3>${index+1}. ${item.q}</h3>
+
+        <div class="options">
+
+          ${shuffledOptions.map(option => `
+            <label>
+              <input type="radio" name="q${index}" value="${option}">
+              ${option}
+            </label>
+          `).join("")}
+
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("submitBtn").classList.remove("hidden");
+}
+
+function checkAnswers(){
+
+  let score = 0;
+
+  currentQuestions.forEach((item,index)=>{
+
+    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+
+    if(selected && selected.value === item.answer){
+      score++;
+    }
+
+  });
+
+  let percent = (score/currentQuestions.length)*100;
+
+  let message = "";
+
+  if(percent === 100){
+    message = "Excellent!";
+  }
+  else if(percent >= 80){
+    message = "Very Good!";
+  }
+  else if(percent >= 60){
+    message = "Good!";
+  }
+  else{
+    message = "Keep Practicing!";
+  }
+
+  document.getElementById("result").innerHTML = `
+    <div class="correct">
+      Correct Answers: ${score}/${currentQuestions.length}
+    </div>
+
+    <br>
+
+    <div>
+      Result: ${percent}%
+    </div>
+
+    <br>
+
+    <div class="wrong">
+      ${message}
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
